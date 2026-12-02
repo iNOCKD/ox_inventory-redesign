@@ -8,9 +8,8 @@ Drop it in, restart the resource, and your players get a cleaner, faster invento
 ## Download
 
 **[Download ox_inventory-redesign.zip (v1.0.0)](https://github.com/iNOCKD/ox_inventory-redesign/releases/download/v1.0.0/ox_inventory-redesign.zip)**
-Or grab the same files straight from this repository.
 
-The zip contains a ready-to-run `ox_inventory` folder (ox_inventory 2.48.1 with the redesigned UI already in place).
+The zip contains a compiled `build` folder. Put it in your existing ox_inventory as `web/build`.
 
 ## Features
 
@@ -71,15 +70,9 @@ The weight turns red as you get close to your limit.
 
 ## Installation
 
-1. Stop `ox_inventory` (or stop your server).
-2. **Easy way:** download the zip, unzip it, and replace your current `ox_inventory` folder with the `ox_inventory` folder from the zip. Keep a backup of your old one first, and copy over any changes you made to `data/` (items, shops, stashes, etc.).
-3. **Or, keep your own ox_inventory:** copy just these into your existing resource:
-   - `web/build/` (the whole folder)
-   - `web/images/` (item images, if you want the same icons)
-   - `fxmanifest.lua` from this repo, **or** add the line `'web/build/categories.json',` to the `files { ... }` list of your own fxmanifest (see the note below).
-4. Start `ox_inventory` again (or restart your server).
-
-**Note about `categories.json`:** the stock ox_inventory `fxmanifest.lua` does **not** list `web/build/categories.json`. The `fxmanifest.lua` in this repo already has the line added. If you keep your own fxmanifest, add it after the `.css` line:
+1. Download [ox_inventory-redesign.zip](https://github.com/iNOCKD/ox_inventory-redesign/releases/download/v1.0.0/ox_inventory-redesign.zip) and unzip it. You will get a `build` folder.
+2. In your existing ox_inventory resource, replace the `web/build` folder with the `build` folder from the zip (so you end up with `ox_inventory/web/build/index.html`, `assets/` and `categories.json`). Keep a backup of your old `web/build` first.
+3. Open `fxmanifest.lua` and add `'web/build/categories.json',` to the `files { ... }` list if it is not already there. Stock ox_inventory does not include this line. Put it after the `.css` line:
 
 ```lua
 files {
@@ -89,17 +82,19 @@ files {
     'web/build/index.html',
     'web/build/assets/*.js',
     'web/build/assets/*.css',
-    'web/build/categories.json', -- add this line
+    'web/build/categories.json', -- add this line if it is missing
     'web/images/*.png',
     -- ...
 }
 ```
 
-Without that line the UI still works, but it uses its built-in category list and your edits to `categories.json` will not be picked up.
+4. Restart `ox_inventory` (or restart your server).
+
+Without the `categories.json` line the UI still works, but it uses its built-in category list and your edits to that file will not be picked up.
 
 ## Adding your own categories
 
-Open `web/build/categories.json`. It controls the colored line under each item (looks only, it never changes items or weights).
+After install, open `web/build/categories.json` in your ox_inventory resource. It controls the colored line under each item (looks only, it never changes items or weights).
 
 **Add an item to a category:** put the item's name (the name from `data/items.lua`, not the label) in the category's `items` list:
 
